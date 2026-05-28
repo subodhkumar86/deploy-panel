@@ -1,0 +1,303 @@
+.deployment-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  animation: fadeInUp 0.3s ease;
+}
+
+.deployment-card:hover {
+  border-color: var(--border-bright);
+}
+
+.deployment-card.is-active {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 1px var(--accent-dim), 0 4px 20px rgba(0, 229, 255, 0.08);
+}
+
+.deployment-card.status-completed {
+  border-left: 3px solid var(--success);
+}
+
+.deployment-card.status-failed {
+  border-left: 3px solid var(--danger);
+}
+
+.deployment-card.status-running {
+  border-left: 3px solid var(--accent);
+}
+
+.deployment-card.status-pending {
+  border-left: 3px solid var(--warning);
+}
+
+/* ─── Card Header ─────────────────────────────────────────────────────────────── */
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.card-header:hover {
+  background: var(--bg-card-hover);
+}
+
+.card-status-col {
+  position: relative;
+  width: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.status-icon {
+  font-size: 18px;
+  line-height: 1;
+  font-family: var(--font-mono);
+}
+
+.icon-pending { color: var(--warning); }
+.icon-running {
+  color: var(--accent);
+  animation: spin 1.5s linear infinite;
+  display: inline-block;
+}
+.icon-completed { color: var(--success); }
+.icon-failed { color: var(--danger); }
+
+.running-pulse {
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 8px;
+  height: 8px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.running-pulse::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: pulse-ring 1.5s ease-out infinite;
+}
+
+.card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.card-row1 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+
+.card-client {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.status-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 20px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-pending { background: var(--warning-dim); color: var(--warning); }
+.badge-running { background: var(--accent-dim); color: var(--accent); }
+.badge-completed { background: var(--success-dim); color: var(--success); }
+.badge-failed { background: var(--danger-dim); color: var(--danger); }
+
+.card-row2 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.card-domain {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+
+.card-image {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  padding: 1px 6px;
+  border-radius: 3px;
+}
+
+.card-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.card-time {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-dim);
+}
+
+.card-toggle,
+.card-delete {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--text-dim);
+  width: 26px;
+  height: 26px;
+  border-radius: var(--radius);
+  cursor: pointer;
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.15s;
+}
+
+.card-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.card-delete:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: var(--danger-dim);
+}
+
+/* ─── Card Body ─────────────────────────────────────────────────────────────── */
+.card-body {
+  border-top: 1px solid var(--border);
+  padding: 16px;
+  background: var(--bg-secondary);
+  animation: fadeInUp 0.2s ease;
+}
+
+.card-meta-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.meta-item.full-width {
+  grid-column: 1 / -1;
+}
+
+.meta-label {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.meta-value {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-secondary);
+  word-break: break-all;
+}
+
+.meta-value.success { color: var(--success); }
+.meta-value.error { color: var(--danger); }
+
+/* ─── Logs Terminal ─────────────────────────────────────────────────────────── */
+.logs-section {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.logs-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--border);
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.live-badge {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--accent);
+  animation: blink 1.2s ease-in-out infinite;
+}
+
+.logs-terminal {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  padding: 10px;
+  max-height: 200px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.log-line {
+  display: grid;
+  grid-template-columns: 70px 35px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+
+.log-time {
+  color: var(--text-dim);
+  flex-shrink: 0;
+}
+
+.log-level-indicator {
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.log-info .log-level-indicator { color: var(--text-secondary); }
+.log-success .log-level-indicator { color: var(--success); }
+.log-error .log-level-indicator { color: var(--danger); }
+
+.log-msg {
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.log-error .log-msg { color: var(--danger); }
+.log-success .log-msg { color: rgba(0, 255, 136, 0.85); }
+
+.logs-loading,
+.logs-empty {
+  color: var(--text-dim);
+  padding: 10px 0;
+  text-align: center;
+  font-size: 11px;
+}

@@ -1,0 +1,16 @@
+{
+  "name": "deploy-panel",
+  "version": "1.0.0",
+  "description": "Full-Stack Hosting Control Panel with Docker + AWS Automation",
+  "scripts": {
+    "install:all": "cd backend && npm install && cd ../frontend && npm install",
+    "start:infra": "docker-compose up -d",
+    "start:backend": "cd backend && npm start",
+    "start:frontend": "cd frontend && npm start",
+    "dev": "concurrently \"cd backend && npm start\" \"cd frontend && npm start\"",
+    "stop:infra": "docker-compose down"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
